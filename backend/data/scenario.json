@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "scenario_id": "sentinel_eval_01",
+    "description": "Controlled synthetic scenario testing temporal deduplication, repeat vehicle entry, midnight loitering, NOT_OBSERVED coverage windows, and simulated telemetry faults.",
+    "is_simulated": true
+  },
+  "zones": [
+    {
+      "zone_id": "main_gate",
+      "name": "Main Gate",
+      "min_x": -10,
+      "max_x": 10,
+      "min_y": 20,
+      "max_y": 40,
+      "restricted_after_hours": true
+    },
+    {
+      "zone_id": "garage",
+      "name": "Garage",
+      "min_x": 15,
+      "max_x": 35,
+      "min_y": 5,
+      "max_y": 25,
+      "restricted_after_hours": true
+    },
+    {
+      "zone_id": "rear_perimeter",
+      "name": "Rear Perimeter",
+      "min_x": -35,
+      "max_x": -15,
+      "min_y": -30,
+      "max_y": -10,
+      "restricted_after_hours": true
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": "F001",
+      "frame_index": 1,
+      "timestamp": "2026-12-19T00:01:00",
+      "caption": "Person standing near the main gate after midnight.",
+      "telemetry": {
+        "drone_x": 0.0,
+        "drone_y": 10.0,
+        "altitude_m": 25.0,
+        "heading_deg": 0.0,
+        "gimbal_pitch_deg": -50.0,
+        "gimbal_yaw_deg": 0.0,
+        "camera_fov_deg": 75.0,
+        "docked": false,
+        "battery_pct": 88.0,
+        "wind_mps": 4.2,
+        "gps_drift_m": 0.4,
+        "is_simulated": true
+      },
+      "detections": [
+        {
+          "object_id": "person_1",
+          "label": "person",
+          "attributes": "dark jacket",
+          "zone_id": "main_gate",
+          "confidence": 0.94
+        }
+      ]
+    },
+    {
+      "frame_id": "F002",
+      "frame_index": 2,
+      "timestamp": "2026-12-19T00:02:30",
+      "caption": "Same person still lingering near the main gate.",
+      "telemetry": {
+        "drone_x": 0.0,
+        "drone_y": 10.0,
+        "altitude_m": 25.0,
+        "heading_deg": 0.0,
+        "gimbal_pitch_deg": -50.0,
+        "gimbal_yaw_deg": 0.0,
+        "camera_fov_deg": 75.0,
+        "docked": false,
+        "battery_pct": 87.0,
+        "wind_mps": 4.5,
+        "gps_drift_m": 0.5,
+        "is_simulated": true
+      },
+      "detections": [
+        {
+          "object_id": "person_1",
+          "label": "person",
+          "attributes": "dark jacket",
+          "zone_id": "main_gate",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "frame_id": "F003",
+      "frame_index": 3,
+      "timestamp": "2026-12-19T00:04:30",
+      "caption": "Person loitering at main gate beyond 3-minute threshold.",
+      "telemetry": {
+        "drone_x": 0.0,
+        "drone_y": 10.0,
+        "altitude_m": 25.0,
+        "heading_deg": 0.0,
+        "gimbal_pitch_deg": -50.0,
+        "gimbal_yaw_deg": 0.0,
+        "camera_fov_deg": 75.0,
+        "docked": false,
+        "battery_pct": 85.0,
+        "wind_mps": 4.1,
+        "gps_drift_m": 0.4,
+        "is_simulated": true
+      },
+      "detections": [
+        {
+          "object_id": "person_1",
+          "label": "person",
+          "attributes": "dark jacket",
+          "zone_id": "main_gate",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "frame_id": "F004",
+      "frame_index": 4,
+      "timestamp": "2026-12-19T00:30:00",
+      "caption": "Blue Ford F150 entering garage area.",
+      "telemetry": {
+        "drone_x": 15.0,
+        "drone_y": 0.0,
+        "altitude_m": 22.0,
+        "heading_deg": 30.0,
+        "gimbal_pitch_deg": -55.0,
+        "gimbal_yaw_deg": 0.0,
+        "camera_fov_deg": 80.0,
+        "docked": false,
+        "battery_pct": 78.0,
+        "wind_mps": 5.0,
+        "gps_drift_m": 0.3,
+        "is_simulated": true
+      },
+      "detections": [
+        {
+          "object_id": "truck_1",
+          "label": "truck",
+          "attributes": "blue Ford F150",
+          "zone_id": "garage",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "frame_id": "F005",
+      "frame_index": 5,
+      "timestamp": "2026-12-19T00:31:00",
+      "caption": "Blue Ford F150 parked in garage.",
+      "telemetry": {
+        "drone_x": 15.0,
+        "drone_y": 0.0,
+        "altitude_m": 22.0,
+        "heading_deg": 30.0,
+        "gimbal_pitch_deg": -55.0,
+        "gimbal_yaw_deg": 0.0,
+        "camera_fov_deg": 80.0,
+        "docked": false,
+        "battery_pct": 77.0,
+        "wind_mps": 5.1,
+        "gps_drift_m": 0.4,
+        "is_simulated": true
+      },
+      "detections": [
+        {
+          "object_id": "truck_1",
+          "label": "truck",
+          "attributes": "blue Ford F150",
+          "zone_id": "garage",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "frame_id": "F006",
+      "frame_index": 6,
+      "timestamp": "2026-12-19T02:15:00",
+      "caption": "Drone monitoring main gate; garage and rear perimeter outside FOV.",
+      "telemetry": {
+        "drone_x": 0.0,
+        "drone_y": 12.0,
+        "altitude_m": 20.0,
+        "heading_deg": 0.0,
+        "gimbal_pitch_deg": -60.0,
+        "gimbal_yaw_deg": 0.0,
+        "camera_fov_deg": 65.0,
+        "docked": true,
+        "battery_pct": 18.0,
+        "wind_mps": 14.5,
+        "gps_drift_m": 3.8,
+        "is_simulated": true
+      },
+      "detections": []
+    },
+    {
+      "frame_id": "F007",
+      "frame_index": 7,
+      "timestamp": "2026-12-19T03:00:00",
+      "caption": "Second entry of blue Ford F150 at garage.",
+      "telemetry": {
+        "drone_x": 15.0,
+        "drone_y": 0.0,
+        "altitude_m": 22.0,
+        "heading_deg": 30.0,
+        "gimbal_pitch_deg": -55.0,
+        "gimbal_yaw_deg": 0.0,
+        "camera_fov_deg": 80.0,
+        "docked": false,
+        "battery_pct": 62.0,
+        "wind_mps": 6.0,
+        "gps_drift_m": 0.5,
+        "is_simulated": true
+      },
+      "detections": [
+        {
+          "object_id": "truck_1",
+          "label": "truck",
+          "attributes": "blue Ford F150",
+          "zone_id": "garage",
+          "confidence": 0.94
+        }
+      ]
+    },
+    {
+      "frame_id": "F008",
+      "frame_index": 8,
+      "timestamp": "2026-12-19T03:05:00",
+      "caption": "Distinct white delivery pickup enters garage.",
+      "telemetry": {
+        "drone_x": 15.0,
+        "drone_y": 0.0,
+        "altitude_m": 22.0,
+        "heading_deg": 30.0,
+        "gimbal_pitch_deg": -55.0,
+        "gimbal_yaw_deg": 0.0,
+        "camera_fov_deg": 80.0,
+        "docked": false,
+        "battery_pct": 60.0,
+        "wind_mps": 5.8,
+        "gps_drift_m": 0.4,
+        "is_simulated": true
+      },
+      "detections": [
+        {
+          "object_id": "truck_2",
+          "label": "truck",
+          "attributes": "white pickup",
+          "zone_id": "garage",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ],
+  "ground_truth": {
+    "expected_security_incidents": [
+      { "rule_id": "SEC_LOITER_AFTER_HOURS", "zone_id": "main_gate", "object_id": "person_1" },
+      { "rule_id": "SEC_REPEAT_VEHICLE", "zone_id": "garage", "object_id": "truck_1" }
+    ],
+    "expected_operational_alerts": [
+      "OP_LOW_BATTERY",
+      "OP_HIGH_WIND",
+      "DATA_GPS_DRIFT_DOCKED"
+    ],
+    "negative_eval_windows": [
+      { "frame_id": "F006", "zone_id": "main_gate", "expected_state": "OBSERVED_CLEAR" },
+      { "frame_id": "F006", "zone_id": "garage", "expected_state": "NOT_OBSERVED" },
+      { "frame_id": "F006", "zone_id": "rear_perimeter", "expected_state": "NOT_OBSERVED" }
+    ]
+  }
+}
