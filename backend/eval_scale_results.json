@@ -12,12 +12,18 @@
       45,
       60
     ],
-    "best_bplus_cooldown_min": 10
+    "best_bplus_cooldown_min": 5,
+    "scoring_note": "Repeat-vehicle hits require alert time >= second visit; earlier alerts count as false positives. Latency measured from second visit."
+  },
+  "zone_observed_pct_mean": {
+    "main_gate": 67.2,
+    "garage": 66.6,
+    "rear_perimeter": 33.5
   },
   "summary": {
     "mode_a": {
       "security_alerts": {
-        "mean": 62.15,
+        "mean": 61.6,
         "min": 54,
         "max": 69
       },
@@ -27,24 +33,29 @@
         "max": 3
       },
       "tp": {
-        "mean": 6,
-        "min": 6,
+        "mean": 5.95,
+        "min": 5,
         "max": 6
       },
       "fp": {
-        "mean": 35.05,
-        "min": 30,
-        "max": 42
+        "mean": 40.25,
+        "min": 35,
+        "max": 47
       },
       "fn": {
-        "mean": 0,
+        "mean": 0.05,
         "min": 0,
-        "max": 0
+        "max": 1
+      },
+      "fp_pre_incident": {
+        "mean": 5.65,
+        "min": 4,
+        "max": 6
       },
       "duplicates": {
-        "mean": 21.1,
-        "min": 17,
-        "max": 24
+        "mean": 15.4,
+        "min": 11,
+        "max": 18
       },
       "merge_errors": {
         "mean": 0,
@@ -53,16 +64,21 @@
       },
       "precision": {
         "mean": 0.1,
-        "min": 0.09,
+        "min": 0.08,
         "max": 0.11
       },
       "recall": {
-        "mean": 1.0,
-        "min": 1.0,
+        "mean": 0.99,
+        "min": 0.83,
         "max": 1.0
       },
+      "alerts_per_tp": {
+        "mean": 10.37,
+        "min": 9.0,
+        "max": 12.2
+      },
       "latency_min": {
-        "mean": 0.1,
+        "mean": 0.12,
         "min": 0,
         "max": 0.33
       },
@@ -77,7 +93,7 @@
         "max": 2
       },
       "vlm_calls": {
-        "mean": 62.15,
+        "mean": 61.6,
         "min": 54,
         "max": 69
       },
@@ -92,21 +108,21 @@
         "max": 0.67
       },
       "veh_recall": {
-        "mean": 1.0,
-        "min": 1.0,
+        "mean": 0.98,
+        "min": 0.67,
         "max": 1.0
       },
       "veh_latency_min": {
-        "mean": 0.07,
+        "mean": 0.1,
         "min": 0,
-        "max": 0.33
+        "max": 0.67
       }
     },
     "mode_b_plus": {
       "5": {
         "security_alerts": {
-          "mean": 15.2,
-          "min": 9,
+          "mean": 15.55,
+          "min": 12,
           "max": 18
         },
         "op_data_alerts": {
@@ -115,24 +131,29 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.95,
+          "mean": 5.9,
           "min": 5,
           "max": 6
         },
         "fp": {
-          "mean": 5.4,
-          "min": 3,
-          "max": 7
+          "mean": 8.05,
+          "min": 5,
+          "max": 10
         },
         "fn": {
-          "mean": 0.05,
+          "mean": 0.1,
           "min": 0,
           "max": 1
         },
+        "fp_pre_incident": {
+          "mean": 2.95,
+          "min": 2,
+          "max": 3
+        },
         "duplicates": {
-          "mean": 3.85,
-          "min": 1,
-          "max": 6
+          "mean": 1.6,
+          "min": 0,
+          "max": 3
         },
         "merge_errors": {
           "mean": 0,
@@ -140,19 +161,24 @@
           "max": 0
         },
         "precision": {
-          "mean": 0.4,
-          "min": 0.33,
-          "max": 0.56
+          "mean": 0.38,
+          "min": 0.29,
+          "max": 0.5
         },
         "recall": {
-          "mean": 0.99,
+          "mean": 0.98,
           "min": 0.83,
           "max": 1.0
         },
+        "alerts_per_tp": {
+          "mean": 2.65,
+          "min": 2.0,
+          "max": 3.4
+        },
         "latency_min": {
-          "mean": 3.34,
+          "mean": 0.12,
           "min": 0,
-          "max": 20.2
+          "max": 0.33
         },
         "unobs_flagged": {
           "mean": 0,
@@ -165,8 +191,8 @@
           "max": 2
         },
         "vlm_calls": {
-          "mean": 15.2,
-          "min": 9,
+          "mean": 15.55,
+          "min": 12,
           "max": 18
         },
         "loiter_recall": {
@@ -180,21 +206,21 @@
           "max": 0.67
         },
         "veh_recall": {
-          "mean": 0.98,
+          "mean": 0.97,
           "min": 0.67,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 7.05,
+          "mean": 0.1,
           "min": 0,
-          "max": 50
+          "max": 0.67
         }
       },
       "10": {
         "security_alerts": {
-          "mean": 13.4,
-          "min": 9,
-          "max": 17
+          "mean": 13.6,
+          "min": 10,
+          "max": 15
         },
         "op_data_alerts": {
           "mean": 3,
@@ -202,24 +228,29 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.95,
-          "min": 5,
+          "mean": 5.7,
+          "min": 4,
           "max": 6
         },
         "fp": {
-          "mean": 5.35,
-          "min": 3,
-          "max": 8
+          "mean": 7.9,
+          "min": 5,
+          "max": 10
         },
         "fn": {
-          "mean": 0.05,
+          "mean": 0.3,
           "min": 0,
-          "max": 1
+          "max": 2
+        },
+        "fp_pre_incident": {
+          "mean": 2.8,
+          "min": 2,
+          "max": 3
         },
         "duplicates": {
-          "mean": 2.1,
+          "mean": 0,
           "min": 0,
-          "max": 3
+          "max": 0
         },
         "merge_errors": {
           "mean": 0,
@@ -227,19 +258,24 @@
           "max": 0
         },
         "precision": {
-          "mean": 0.45,
-          "min": 0.35,
-          "max": 0.56
+          "mean": 0.42,
+          "min": 0.29,
+          "max": 0.5
         },
         "recall": {
-          "mean": 0.99,
-          "min": 0.83,
+          "mean": 0.95,
+          "min": 0.67,
           "max": 1.0
         },
+        "alerts_per_tp": {
+          "mean": 2.4,
+          "min": 2.0,
+          "max": 3.5
+        },
         "latency_min": {
-          "mean": 3.93,
+          "mean": 0.13,
           "min": 0,
-          "max": 20.2
+          "max": 0.33
         },
         "unobs_flagged": {
           "mean": 0,
@@ -252,9 +288,9 @@
           "max": 2
         },
         "vlm_calls": {
-          "mean": 13.4,
-          "min": 9,
-          "max": 17
+          "mean": 13.6,
+          "min": 10,
+          "max": 15
         },
         "loiter_recall": {
           "mean": 1.0,
@@ -267,21 +303,21 @@
           "max": 0.67
         },
         "veh_recall": {
-          "mean": 0.98,
-          "min": 0.67,
+          "mean": 0.9,
+          "min": 0.33,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 8.2,
+          "mean": 0.1,
           "min": 0,
-          "max": 50
+          "max": 0.67
         }
       },
       "15": {
         "security_alerts": {
-          "mean": 13.1,
-          "min": 9,
-          "max": 16
+          "mean": 13.3,
+          "min": 10,
+          "max": 15
         },
         "op_data_alerts": {
           "mean": 3,
@@ -289,24 +325,29 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.9,
-          "min": 5,
+          "mean": 5.55,
+          "min": 4,
           "max": 6
         },
         "fp": {
-          "mean": 5.2,
-          "min": 3,
-          "max": 7
+          "mean": 7.75,
+          "min": 5,
+          "max": 10
         },
         "fn": {
-          "mean": 0.1,
+          "mean": 0.45,
           "min": 0,
-          "max": 1
+          "max": 2
+        },
+        "fp_pre_incident": {
+          "mean": 2.75,
+          "min": 2,
+          "max": 3
         },
         "duplicates": {
-          "mean": 2,
+          "mean": 0,
           "min": 0,
-          "max": 3
+          "max": 0
         },
         "merge_errors": {
           "mean": 0,
@@ -314,19 +355,24 @@
           "max": 0
         },
         "precision": {
-          "mean": 0.46,
-          "min": 0.38,
-          "max": 0.56
+          "mean": 0.42,
+          "min": 0.29,
+          "max": 0.5
         },
         "recall": {
-          "mean": 0.98,
-          "min": 0.83,
+          "mean": 0.92,
+          "min": 0.67,
           "max": 1.0
         },
+        "alerts_per_tp": {
+          "mean": 2.43,
+          "min": 2.0,
+          "max": 3.5
+        },
         "latency_min": {
-          "mean": 4.31,
+          "mean": 0.12,
           "min": 0,
-          "max": 20.2
+          "max": 0.4
         },
         "unobs_flagged": {
           "mean": 0,
@@ -339,9 +385,9 @@
           "max": 2
         },
         "vlm_calls": {
-          "mean": 13.1,
-          "min": 9,
-          "max": 16
+          "mean": 13.3,
+          "min": 10,
+          "max": 15
         },
         "loiter_recall": {
           "mean": 0.98,
@@ -354,19 +400,19 @@
           "max": 0.67
         },
         "veh_recall": {
-          "mean": 0.98,
-          "min": 0.67,
+          "mean": 0.87,
+          "min": 0.33,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 8.97,
+          "mean": 0.1,
           "min": 0,
-          "max": 50
+          "max": 1
         }
       },
       "20": {
         "security_alerts": {
-          "mean": 12.75,
+          "mean": 12.85,
           "min": 9,
           "max": 15
         },
@@ -376,24 +422,29 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.85,
-          "min": 5,
+          "mean": 5.4,
+          "min": 4,
           "max": 6
         },
         "fp": {
-          "mean": 4.95,
-          "min": 3,
-          "max": 6
+          "mean": 7.45,
+          "min": 5,
+          "max": 9
         },
         "fn": {
-          "mean": 0.15,
+          "mean": 0.6,
           "min": 0,
-          "max": 1
+          "max": 2
+        },
+        "fp_pre_incident": {
+          "mean": 2.65,
+          "min": 2,
+          "max": 3
         },
         "duplicates": {
-          "mean": 1.95,
+          "mean": 0,
           "min": 0,
-          "max": 3
+          "max": 0
         },
         "merge_errors": {
           "mean": 0,
@@ -401,19 +452,24 @@
           "max": 0
         },
         "precision": {
-          "mean": 0.46,
-          "min": 0.4,
-          "max": 0.56
+          "mean": 0.42,
+          "min": 0.31,
+          "max": 0.55
         },
         "recall": {
-          "mean": 0.97,
-          "min": 0.83,
+          "mean": 0.9,
+          "min": 0.67,
           "max": 1.0
         },
+        "alerts_per_tp": {
+          "mean": 2.41,
+          "min": 1.83,
+          "max": 3.25
+        },
         "latency_min": {
-          "mean": 5.61,
+          "mean": 0.19,
           "min": 0,
-          "max": 23.4
+          "max": 1
         },
         "unobs_flagged": {
           "mean": 0,
@@ -426,7 +482,7 @@
           "max": 2
         },
         "vlm_calls": {
-          "mean": 12.75,
+          "mean": 12.85,
           "min": 9,
           "max": 15
         },
@@ -441,20 +497,20 @@
           "max": 1.33
         },
         "veh_recall": {
-          "mean": 0.98,
-          "min": 0.67,
+          "mean": 0.83,
+          "min": 0.33,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 11.07,
+          "mean": 0.12,
           "min": 0,
-          "max": 50
+          "max": 1
         }
       },
       "30": {
         "security_alerts": {
-          "mean": 11.75,
-          "min": 8,
+          "mean": 11.85,
+          "min": 9,
           "max": 15
         },
         "op_data_alerts": {
@@ -463,24 +519,29 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.55,
-          "min": 4,
+          "mean": 4.9,
+          "min": 3,
           "max": 6
         },
         "fp": {
-          "mean": 4.75,
-          "min": 1,
-          "max": 6
+          "mean": 6.95,
+          "min": 5,
+          "max": 9
         },
         "fn": {
-          "mean": 0.45,
-          "min": 0,
-          "max": 2
-        },
-        "duplicates": {
-          "mean": 1.45,
+          "mean": 1.1,
           "min": 0,
           "max": 3
+        },
+        "fp_pre_incident": {
+          "mean": 2.35,
+          "min": 1,
+          "max": 3
+        },
+        "duplicates": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
         },
         "merge_errors": {
           "mean": 0,
@@ -488,19 +549,24 @@
           "max": 0
         },
         "precision": {
-          "mean": 0.48,
-          "min": 0.38,
-          "max": 0.67
+          "mean": 0.41,
+          "min": 0.3,
+          "max": 0.55
         },
         "recall": {
-          "mean": 0.92,
-          "min": 0.67,
+          "mean": 0.82,
+          "min": 0.5,
           "max": 1.0
         },
+        "alerts_per_tp": {
+          "mean": 2.46,
+          "min": 1.83,
+          "max": 3.33
+        },
         "latency_min": {
-          "mean": 6.88,
+          "mean": 0.14,
           "min": 0,
-          "max": 25.83
+          "max": 0.4
         },
         "unobs_flagged": {
           "mean": 0,
@@ -513,8 +579,8 @@
           "max": 2
         },
         "vlm_calls": {
-          "mean": 11.75,
-          "min": 8,
+          "mean": 11.85,
+          "min": 9,
           "max": 15
         },
         "loiter_recall": {
@@ -523,26 +589,26 @@
           "max": 1.0
         },
         "loiter_latency_min": {
-          "mean": 0.13,
+          "mean": 0.12,
           "min": 0,
           "max": 0.67
         },
         "veh_recall": {
-          "mean": 0.95,
-          "min": 0.67,
+          "mean": 0.73,
+          "min": 0.33,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 13.72,
+          "mean": 0.14,
           "min": 0,
-          "max": 51.67
+          "max": 1
         }
       },
       "45": {
         "security_alerts": {
-          "mean": 11,
-          "min": 8,
-          "max": 14
+          "mean": 11.05,
+          "min": 9,
+          "max": 13
         },
         "op_data_alerts": {
           "mean": 3,
@@ -550,24 +616,29 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.35,
+          "mean": 4.75,
           "min": 3,
           "max": 6
         },
         "fp": {
-          "mean": 4.3,
-          "min": 1,
-          "max": 6
+          "mean": 6.3,
+          "min": 4,
+          "max": 7
         },
         "fn": {
-          "mean": 0.65,
+          "mean": 1.25,
           "min": 0,
+          "max": 3
+        },
+        "fp_pre_incident": {
+          "mean": 2.05,
+          "min": 1,
           "max": 3
         },
         "duplicates": {
-          "mean": 1.35,
+          "mean": 0,
           "min": 0,
-          "max": 3
+          "max": 0
         },
         "merge_errors": {
           "mean": 0,
@@ -575,19 +646,24 @@
           "max": 0
         },
         "precision": {
-          "mean": 0.49,
+          "mean": 0.43,
           "min": 0.33,
-          "max": 0.75
+          "max": 0.56
         },
         "recall": {
-          "mean": 0.89,
+          "mean": 0.79,
           "min": 0.5,
           "max": 1.0
         },
+        "alerts_per_tp": {
+          "mean": 2.36,
+          "min": 1.8,
+          "max": 3.0
+        },
         "latency_min": {
-          "mean": 5.79,
+          "mean": 0.16,
           "min": 0,
-          "max": 25.83
+          "max": 0.4
         },
         "unobs_flagged": {
           "mean": 0,
@@ -600,9 +676,9 @@
           "max": 2
         },
         "vlm_calls": {
-          "mean": 11,
-          "min": 8,
-          "max": 14
+          "mean": 11.05,
+          "min": 9,
+          "max": 13
         },
         "loiter_recall": {
           "mean": 0.92,
@@ -615,21 +691,21 @@
           "max": 0.67
         },
         "veh_recall": {
-          "mean": 0.87,
+          "mean": 0.67,
           "min": 0.33,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 11.53,
+          "mean": 0.18,
           "min": 0,
-          "max": 51.67
+          "max": 1
         }
       },
       "60": {
         "security_alerts": {
-          "mean": 10.05,
+          "mean": 10.25,
           "min": 8,
-          "max": 13
+          "max": 12
         },
         "op_data_alerts": {
           "mean": 3,
@@ -637,24 +713,29 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.1,
+          "mean": 4.4,
           "min": 3,
           "max": 6
         },
         "fp": {
-          "mean": 3.9,
-          "min": 1,
-          "max": 6
+          "mean": 5.85,
+          "min": 5,
+          "max": 7
         },
         "fn": {
-          "mean": 0.9,
+          "mean": 1.6,
           "min": 0,
           "max": 3
         },
+        "fp_pre_incident": {
+          "mean": 2.15,
+          "min": 1,
+          "max": 3
+        },
         "duplicates": {
-          "mean": 1.05,
+          "mean": 0,
           "min": 0,
-          "max": 2
+          "max": 0
         },
         "merge_errors": {
           "mean": 0,
@@ -662,19 +743,24 @@
           "max": 0
         },
         "precision": {
-          "mean": 0.51,
-          "min": 0.33,
-          "max": 0.75
+          "mean": 0.43,
+          "min": 0.36,
+          "max": 0.5
         },
         "recall": {
-          "mean": 0.85,
+          "mean": 0.73,
           "min": 0.5,
           "max": 1.0
         },
+        "alerts_per_tp": {
+          "mean": 2.35,
+          "min": 2.0,
+          "max": 2.75
+        },
         "latency_min": {
-          "mean": 4.11,
+          "mean": 0.15,
           "min": 0,
-          "max": 26.25
+          "max": 0.4
         },
         "unobs_flagged": {
           "mean": 0,
@@ -687,13 +773,13 @@
           "max": 2
         },
         "vlm_calls": {
-          "mean": 10.05,
+          "mean": 10.25,
           "min": 8,
-          "max": 13
+          "max": 12
         },
         "loiter_recall": {
-          "mean": 0.9,
-          "min": 0.33,
+          "mean": 0.95,
+          "min": 0.67,
           "max": 1.0
         },
         "loiter_latency_min": {
@@ -702,22 +788,22 @@
           "max": 0.67
         },
         "veh_recall": {
-          "mean": 0.8,
-          "min": 0.33,
+          "mean": 0.52,
+          "min": 0.0,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 7.7,
+          "mean": 0.2,
           "min": 0,
-          "max": 51.67
+          "max": 1
         }
       }
     },
     "mode_c_by_grace": {
       "0": {
         "security_alerts": {
-          "mean": 6.2,
-          "min": 4,
+          "mean": 6.65,
+          "min": 5,
           "max": 8
         },
         "op_data_alerts": {
@@ -726,19 +812,24 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.15,
-          "min": 3,
+          "mean": 5.7,
+          "min": 4,
           "max": 6
         },
         "fp": {
-          "mean": 1,
-          "min": 1,
+          "mean": 0.9,
+          "min": 0,
           "max": 1
         },
         "fn": {
-          "mean": 0.85,
+          "mean": 0.3,
           "min": 0,
-          "max": 3
+          "max": 2
+        },
+        "fp_pre_incident": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
         },
         "duplicates": {
           "mean": 0.05,
@@ -746,24 +837,29 @@
           "max": 1
         },
         "merge_errors": {
-          "mean": 1,
-          "min": 1,
+          "mean": 0.9,
+          "min": 0,
           "max": 1
         },
         "precision": {
-          "mean": 0.83,
-          "min": 0.75,
-          "max": 0.86
-        },
-        "recall": {
           "mean": 0.86,
-          "min": 0.5,
+          "min": 0.75,
           "max": 1.0
         },
+        "recall": {
+          "mean": 0.95,
+          "min": 0.67,
+          "max": 1.0
+        },
+        "alerts_per_tp": {
+          "mean": 1.17,
+          "min": 1.0,
+          "max": 1.33
+        },
         "latency_min": {
-          "mean": 42.16,
-          "min": 20.5,
-          "max": 80.75
+          "mean": 1.32,
+          "min": 1,
+          "max": 2
         },
         "unobs_flagged": {
           "mean": 2,
@@ -776,8 +872,8 @@
           "max": 0
         },
         "vlm_calls": {
-          "mean": 6.2,
-          "min": 4,
+          "mean": 6.65,
+          "min": 5,
           "max": 8
         },
         "loiter_recall": {
@@ -791,20 +887,20 @@
           "max": 4
         },
         "veh_recall": {
-          "mean": 0.8,
-          "min": 0.33,
+          "mean": 0.98,
+          "min": 0.67,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 87.51,
-          "min": 52.67,
-          "max": 118.33
+          "mean": 0.1,
+          "min": 0,
+          "max": 0.67
         }
       },
       "1": {
         "security_alerts": {
-          "mean": 6.4,
-          "min": 5,
+          "mean": 6.85,
+          "min": 6,
           "max": 7
         },
         "op_data_alerts": {
@@ -813,19 +909,24 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.4,
-          "min": 4,
+          "mean": 5.95,
+          "min": 5,
           "max": 6
         },
         "fp": {
-          "mean": 1,
-          "min": 1,
+          "mean": 0.9,
+          "min": 0,
           "max": 1
         },
         "fn": {
-          "mean": 0.6,
+          "mean": 0.05,
           "min": 0,
-          "max": 2
+          "max": 1
+        },
+        "fp_pre_incident": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
         },
         "duplicates": {
           "mean": 0,
@@ -833,24 +934,29 @@
           "max": 0
         },
         "merge_errors": {
-          "mean": 1,
-          "min": 1,
+          "mean": 0.9,
+          "min": 0,
           "max": 1
         },
         "precision": {
-          "mean": 0.84,
-          "min": 0.8,
-          "max": 0.86
-        },
-        "recall": {
-          "mean": 0.9,
-          "min": 0.67,
+          "mean": 0.87,
+          "min": 0.83,
           "max": 1.0
         },
+        "recall": {
+          "mean": 0.99,
+          "min": 0.83,
+          "max": 1.0
+        },
+        "alerts_per_tp": {
+          "mean": 1.15,
+          "min": 1.0,
+          "max": 1.2
+        },
         "latency_min": {
-          "mean": 39.69,
-          "min": 17.75,
-          "max": 60.33
+          "mean": 1.3,
+          "min": 1,
+          "max": 1.83
         },
         "unobs_flagged": {
           "mean": 2,
@@ -863,8 +969,8 @@
           "max": 0
         },
         "vlm_calls": {
-          "mean": 6.4,
-          "min": 5,
+          "mean": 6.85,
+          "min": 6,
           "max": 7
         },
         "loiter_recall": {
@@ -878,20 +984,20 @@
           "max": 3.67
         },
         "veh_recall": {
-          "mean": 0.8,
-          "min": 0.33,
+          "mean": 0.98,
+          "min": 0.67,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 87.51,
-          "min": 52.67,
-          "max": 118.33
+          "mean": 0.1,
+          "min": 0,
+          "max": 0.67
         }
       },
       "2": {
         "security_alerts": {
-          "mean": 6.4,
-          "min": 5,
+          "mean": 6.85,
+          "min": 6,
           "max": 7
         },
         "op_data_alerts": {
@@ -900,19 +1006,24 @@
           "max": 3
         },
         "tp": {
-          "mean": 5.4,
-          "min": 4,
+          "mean": 5.95,
+          "min": 5,
           "max": 6
         },
         "fp": {
-          "mean": 1,
-          "min": 1,
+          "mean": 0.9,
+          "min": 0,
           "max": 1
         },
         "fn": {
-          "mean": 0.6,
+          "mean": 0.05,
           "min": 0,
-          "max": 2
+          "max": 1
+        },
+        "fp_pre_incident": {
+          "mean": 0,
+          "min": 0,
+          "max": 0
         },
         "duplicates": {
           "mean": 0,
@@ -920,24 +1031,29 @@
           "max": 0
         },
         "merge_errors": {
-          "mean": 1,
-          "min": 1,
+          "mean": 0.9,
+          "min": 0,
           "max": 1
         },
         "precision": {
-          "mean": 0.84,
-          "min": 0.8,
-          "max": 0.86
-        },
-        "recall": {
-          "mean": 0.9,
-          "min": 0.67,
+          "mean": 0.87,
+          "min": 0.83,
           "max": 1.0
         },
+        "recall": {
+          "mean": 0.99,
+          "min": 0.83,
+          "max": 1.0
+        },
+        "alerts_per_tp": {
+          "mean": 1.15,
+          "min": 1.0,
+          "max": 1.2
+        },
         "latency_min": {
-          "mean": 39.67,
-          "min": 17.75,
-          "max": 60.33
+          "mean": 1.29,
+          "min": 1,
+          "max": 1.83
         },
         "unobs_flagged": {
           "mean": 2,
@@ -950,8 +1066,8 @@
           "max": 0
         },
         "vlm_calls": {
-          "mean": 6.4,
-          "min": 5,
+          "mean": 6.85,
+          "min": 6,
           "max": 7
         },
         "loiter_recall": {
@@ -965,14 +1081,14 @@
           "max": 3.67
         },
         "veh_recall": {
-          "mean": 0.8,
-          "min": 0.33,
+          "mean": 0.98,
+          "min": 0.67,
           "max": 1.0
         },
         "veh_latency_min": {
-          "mean": 87.51,
-          "min": 52.67,
-          "max": 118.33
+          "mean": 0.1,
+          "min": 0,
+          "max": 0.67
         }
       }
     }
@@ -980,27 +1096,27 @@
   "fleet_projection": [
     {
       "docks": 1,
-      "mode_a_sec_alerts": 62.1,
-      "mode_bplus_10m_sec_alerts": 13.4,
-      "mode_c_g1_sec_alerts": 6.4,
-      "mode_a_vlm_calls": 62.1,
-      "mode_c_g1_vlm_calls": 6.4
+      "mode_a_sec_alerts": 61.6,
+      "mode_bplus_5m_sec_alerts": 15.6,
+      "mode_c_g1_sec_alerts": 6.8,
+      "mode_a_vlm_calls": 61.6,
+      "mode_c_g1_vlm_calls": 6.8
     },
     {
       "docks": 20,
-      "mode_a_sec_alerts": 1243.0,
-      "mode_bplus_10m_sec_alerts": 268.0,
-      "mode_c_g1_sec_alerts": 128.0,
-      "mode_a_vlm_calls": 1243.0,
-      "mode_c_g1_vlm_calls": 128.0
+      "mode_a_sec_alerts": 1232.0,
+      "mode_bplus_5m_sec_alerts": 311.0,
+      "mode_c_g1_sec_alerts": 137.0,
+      "mode_a_vlm_calls": 1232.0,
+      "mode_c_g1_vlm_calls": 137.0
     },
     {
       "docks": 200,
-      "mode_a_sec_alerts": 12430.0,
-      "mode_bplus_10m_sec_alerts": 2680.0,
-      "mode_c_g1_sec_alerts": 1280.0,
-      "mode_a_vlm_calls": 12430.0,
-      "mode_c_g1_vlm_calls": 1280.0
+      "mode_a_sec_alerts": 12320.0,
+      "mode_bplus_5m_sec_alerts": 3110.0,
+      "mode_c_g1_sec_alerts": 1370.0,
+      "mode_a_vlm_calls": 12320.0,
+      "mode_c_g1_vlm_calls": 1370.0
     }
   ]
 }
