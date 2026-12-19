@@ -3,6 +3,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 import os
 
+import os
+
 DB_PATH = os.environ.get("SQLITE_DB_PATH") or (
     "/tmp/sentinel.db" if os.environ.get("VERCEL") else "sentinel.db"
 )
