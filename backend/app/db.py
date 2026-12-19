@@ -1,8 +1,11 @@
 import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+import os
 
-DB_PATH = Path(__file__).resolve().parent.parent / "data" / "sentinel.db"
+DB_PATH = os.environ.get("SQLITE_DB_PATH") or (
+    "/tmp/sentinel.db" if os.environ.get("VERCEL") else "sentinel.db"
+)
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS zones (
